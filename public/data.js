@@ -794,10 +794,28 @@ window.SITE = {
         "screenshots/INKWAKE/06-journey.jpg",
         "screenshots/INKWAKE/07-stage-cleared.jpg"
       ],
-      "placement": "flagship"
+      "placement": "flagship",
+      "company": "agnific"
     }
   ],
   "changelog": [
+    {
+      "role": "Game Developer",
+      "org": "Agnific",
+      "location": "Lahore, Punjab, Pakistan · Remote",
+      "format": "bullets",
+      "bullets": [
+        "Developed Inkwake, a single-player survivor game for Android, utilizing TypeScript and a custom WebGL rendering pipeline.",
+        "Implemented key gameplay systems, including a loop-closing mechanic, enemy director, and seasonal boss encounters.",
+        "Packaged the web build as an Android app with Capacitor, integrating native Play Games features for enhanced user experience."
+      ],
+      "note": "Developed Inkwake, a single-player survivor game for Android, utilizing TypeScript and a custom WebGL rendering pipeline. Implemented key gameplay systems, including a loop-closing mechanic, enemy director, and seasonal boss encounters. Packaged the web build as an Android app with Capacitor, integrating native Play Games features for enhanced user experience.",
+      "id": "agnific",
+      "type": "job",
+      "start": "2026-10",
+      "end": "",
+      "present": true
+    },
     {
       "role": "AI Engineer Intern",
       "org": "TEYZIX CORE",
