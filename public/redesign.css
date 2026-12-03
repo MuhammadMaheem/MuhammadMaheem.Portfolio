@@ -1398,6 +1398,53 @@ html.js-ready body.booted .ask {
 }
 .tl-item .tl-bullets li { margin: 4px 0; }
 .tl-item .org a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* several roles at one company: one heading, then the roles joined by their own line */
+.tl-company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 20px;
+}
+.tl-company-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.tl-company-name a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.tl-company-span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+.tl-role { position: relative; padding-left: 26px; }
+.tl-role::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.tl-item.lit .tl-role::before { background: var(--accent); }
+.tl-item.tl-more { padding-bottom: 28px; }
+/* runs from this role's dot to the next one: 28px gap + 5px dot offset */
+.tl-more .tl-role::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  bottom: -29px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.tl-item.tl-same .node { display: none; }
+.tl-item.tl-grouped .tl-role h3 { font-size: clamp(19px, 2vw, 24px); }
 .tl-built {
   display: flex;
   flex-wrap: wrap;

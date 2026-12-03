@@ -397,6 +397,23 @@
   const tl = $('timeline');
   if (tl) {
     const total = exp.length;
+    // neighbouring entries at the same company are shown as roles under one company heading.
+    // Each entry stays its own .tl-item (the admin preview matches them by position).
+    const orgKey = (c) => String((c && c.org) || '').trim().toLowerCase();
+    const sameOrg = (a, b) => !!orgKey(a) && orgKey(a) === orgKey(b);
+    // total time across the roles, counting both end months ("3 mos", "1 yr 2 mos")
+    const tenure = (roles) => {
+      const month = (d) => { const m = String(d || '').match(/^(\d{4})-(\d{2})/); return m ? +m[1] * 12 + (+m[2] - 1) : NaN; };
+      const now = new Date();
+      const starts = roles.map((r) => month(r.start));
+      const ends = roles.map((r) => (r.present ? now.getFullYear() * 12 + now.getMonth() : month(r.end)));
+      const n = Math.max(...ends) - Math.min(...starts) + 1;
+      if (!(n > 0)) { return ''; }
+      const y = Math.floor(n / 12);
+      const m = n % 12;
+      return [y ? y + (y > 1 ? ' yrs' : ' yr') : '', m ? m + (m > 1 ? ' mos' : ' mo') : ''].filter(Boolean).join(' ');
+    };
+    const orgLink = (name, url) => (url && safeUrl(url) ? '<a href="' + esc(safeUrl(url)) + '" target="_blank" rel="noopener">' + esc(name) + '</a>' : esc(name));
     exp.forEach((c, i) => {
       const item = el('div', 'tl-item reveal');
       item.style.transitionDelay = (i * 60) + 'ms';
@@ -412,11 +429,27 @@
       if (built.length) {
         body += '<div class="tl-built"><span>Built here</span>' + built.map((p) => '<button type="button" class="tl-proj" data-idx="' + (+p.id - 1) + '">' + esc(p.name) + '</button>').join('') + '</div>';
       }
-      const org = c.url && safeUrl(c.url) ? '<a href="' + esc(safeUrl(c.url)) + '" target="_blank" rel="noopener">' + esc(c.org) + '</a>' : esc(c.org);
-      item.innerHTML =
-        '<span class="node"></span>' +
-        '<span class="ver">' + esc(ver) + '</span><span class="when">' + esc(when) + '</span>' +
-        '<h3>' + esc(c.role) + ' <span class="org">· ' + org + '</span></h3>' + body;
+      const joinsPrev = i > 0 && sameOrg(c, exp[i - 1]);
+      const joinsNext = i < total - 1 && sameOrg(c, exp[i + 1]);
+      const meta = '<span class="ver">' + esc(ver) + '</span><span class="when">' + esc(when) + '</span>';
+      if (joinsPrev || joinsNext) {
+        item.classList.add('tl-grouped');
+        if (joinsPrev) { item.classList.add('tl-same'); }
+        if (joinsNext) { item.classList.add('tl-more'); }
+        let head = '';
+        if (!joinsPrev) {
+          let end = i + 1;
+          while (end < total && sameOrg(c, exp[end])) { end++; }
+          const roles = exp.slice(i, end);
+          const linked = roles.find((r) => r.url && safeUrl(r.url));
+          const span = tenure(roles);
+          head = '<div class="tl-company"><span class="tl-company-name">' + orgLink(c.org, linked && linked.url) + '</span>' +
+            (span ? '<span class="tl-company-span">' + esc(span) + '</span>' : '') + '</div>';
+        }
+        item.innerHTML = '<span class="node"></span>' + head + '<div class="tl-role">' + meta + '<h3>' + esc(c.role) + '</h3>' + body + '</div>';
+      } else {
+        item.innerHTML = '<span class="node"></span>' + meta + '<h3>' + esc(c.role) + ' <span class="org">· ' + orgLink(c.org, c.url) + '</span></h3>' + body;
+      }
       tl.appendChild(item);
     });
     tl.addEventListener('click', (e) => {
