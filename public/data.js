@@ -801,7 +801,7 @@ window.SITE = {
   "changelog": [
     {
       "role": "AI Engineer",
-      "org": "Agentic",
+      "org": "Agnific",
       "location": "Lahore, Punjab, Pakistan · Remote",
       "format": "bullets",
       "bullets": [
@@ -810,7 +810,7 @@ window.SITE = {
         "Delivered core modules—including tenant administration, students, and exams/grading—backed by automated unit and end-to-end test suites."
       ],
       "note": "Architecting and building a multi-tenant SaaS School ERP platform using agentic coding and AI-driven development workflows. Implemented strict tenant isolation, a super-admin console, school-code authentication, RBAC with grant ceilings, and audit logging across a NestJS, Prisma, PostgreSQL, and Next.js monorepo.",
-      "id": "agentic",
+      "id": "agnific-ai-engineer",
       "type": "job",
       "start": "2026-11",
       "end": "",
